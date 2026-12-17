@@ -1,0 +1,4 @@
+sku,name,on_hand,unit_cost
+PVC-50,"PVC adapter, 50 mm",24,12.50
+WIRE_25,"Wire reel, 25 m",0,49.90
+CAP.01,End cap,11,3

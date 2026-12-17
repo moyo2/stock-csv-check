@@ -1,0 +1,5 @@
+sku,name,on_hand,unit_cost
+PVC-50,PVC adapter,2,12.50
+pvc-50,Replacement adapter,-6,12.588
+WIRE_25,,3,19.00
+CAP.01,End cap,4
