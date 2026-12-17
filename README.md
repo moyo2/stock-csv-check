@@ -2,6 +2,10 @@
 
 Catch duplicate stock-keeping units, invalid quantities and malformed prices before a CSV reaches an inventory system. Stock CSV Check runs locally, needs no npm packages, and does not change or upload the input.
 
+## Browser demo
+
+[Open the browser demo](https://moyo2.github.io/stock-csv-check/) to paste and validate CSV without installing anything. Data stays in the tab, and the demo shares the command-line validator. For a local preview, serve the `docs/` folder with a static web server.
+
 ## Quick start
 
 Requires Node.js 20 or newer. Clone or download the repository, then run these commands from its root:
@@ -10,7 +14,7 @@ Requires Node.js 20 or newer. Clone or download the repository, then run these c
 node bin/stock-csv-check.mjs examples/valid.csv
 node bin/stock-csv-check.mjs examples/invalid.csv
 node bin/stock-csv-check.mjs --json examples/invalid.csv
-node --test tests/cli.test.mjs
+node --test
 ```
 
 For a pipeline, put `-` where the path goes: `node bin/stock-csv-check.mjs --json - < examples/valid.csv`.

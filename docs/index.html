@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="description" content="Check inventory CSV files for duplicate SKUs, malformed amounts and row errors entirely in your browser.">
+  <title>Stock CSV Check | Browser demo</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Inventory toolkit / 01</p>
+      <h1>Stock CSV Check</h1>
+      <p class="intro">Catch row errors before your inventory import. Paste a CSV or try an example with issues to see what to fix.</p>
+      <p class="privacy"><span aria-hidden="true"></span> Runs in this tab. Nothing is sent or stored.</p>
+    </header>
+    <div class="grid">
+      <form id="validator" class="panel editor">
+        <h2>1. Enter stock data</h2>
+        <div class="field-caption">
+          <label for="stock-csv">CSV text</label>
+          <button id="try-sample" type="button" class="secondary">Try sample</button>
+        </div>
+        <textarea id="stock-csv" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="headers" placeholder="sku,name,on_hand,unit_cost"></textarea>
+        <p id="headers" class="help">Required columns: <code>sku</code>, <code>name</code>, <code>on_hand</code>, <code>unit_cost</code>. Extra columns are allowed. Up to 8 MiB.</p>
+        <div class="actions">
+          <button type="submit" class="primary">Check CSV</button>
+          <button id="clear" type="button" class="secondary">Clear</button>
+        </div>
+        <noscript><p>JavaScript is needed to validate data in your browser.</p></noscript>
+      </form>
+      <section class="panel results" aria-labelledby="result-heading">
+        <h2 id="result-heading">2. Review the results</h2>
+        <p id="status" class="status" role="status">No check run yet.</p>
+        <dl id="counts" class="counts" hidden>
+          <div><dt>Rows checked</dt><dd id="rows">0</dd></div>
+          <div><dt>Issues found</dt><dd id="errors">0</dd></div>
+        </dl>
+        <ul id="details" class="issues" aria-label="Validation issues" hidden></ul>
+        <p id="overflow" class="help" hidden></p>
+      </section>
+    </div>
+    <footer><a href="https://github.com/moyo2/stock-csv-check">GitHub repository</a><span aria-hidden="true"> · </span><span>Command-line version and examples</span></footer>
+  </main>
+</body>
+</html>
