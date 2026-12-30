@@ -83,6 +83,24 @@ test('rejects unsafe or overly long labels and keeps SKU leading zeroes distinct
   assert.deepEqual(codes(result), ['invalid_sku', 'invalid_name', 'invalid_sku', 'invalid_name']);
 });
 
+test('enforces the UTF-8 product name limit at exactly 240 bytes', () => {
+  const atLimit = 'é'.repeat(120);
+  const overLimit = atLimit + 'A';
+  assert.equal(Buffer.byteLength(atLimit, 'utf8'), 240);
+  assert.equal(Buffer.byteLength(overLimit, 'utf8'), 241);
+
+  const accepted = jsonInput(header + `A,${atLimit},1,0\n`);
+  assert.equal(accepted.code, 0);
+  assert.equal(accepted.rows, 1);
+  assert.deepEqual(accepted.errors, []);
+
+  const rejected = jsonInput(header + `B,${overLimit},1,0\n`);
+  assert.equal(rejected.code, 1);
+  assert.deepEqual(codes(rejected), ['invalid_name']);
+  assert.equal(rejected.errors[0].line, 2);
+  assert.equal(rejected.errors[0].column, 'name');
+});
+
 test('handles empty files, headers with no rows, NUL and invalid UTF-8', () => {
   assert.deepEqual(codes(jsonInput('  \n')), ['empty_file']);
   assert.deepEqual(codes(jsonInput(header)), ['no_rows']);
